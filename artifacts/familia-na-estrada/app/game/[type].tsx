@@ -23,6 +23,20 @@ import {
   WORD_CHAINS,
   WOULD_YOU_RATHER,
 } from '@/constants/content';
+import {
+  riddleAnswer,
+  riddleScript,
+  scavengerRemainingScript,
+  singAlongScript,
+  storyScript,
+  storyTurnScript,
+  timerDoneScript,
+  triviaCorrect,
+  triviaScript,
+  triviaWrong,
+  wouldYouRatherScript,
+  wordChainScript,
+} from '@/utils/ttsText';
 import { useGame } from '@/context/GameContext';
 import { useTTS } from '@/hooks/useTTS';
 import { useColors } from '@/hooks/useColors';
@@ -52,8 +66,7 @@ function TriviaGame() {
 
   const handleSpeak = useCallback(() => {
     if (!item) return;
-    const opts = item.options.map((o, i) => `${letters[i]}: ${o}`).join('. ');
-    speak(`Pergunta ${idx + 1}. ${item.question}. ${opts}`);
+    speak(triviaScript(idx + 1, item.question, item.options));
   }, [item, idx, speak]);
 
   useEffect(() => {
@@ -69,9 +82,9 @@ function TriviaGame() {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     if (i === item.answer) {
       setScore((s) => s + 1);
-      speak('Correto! Muito bem!');
+      speak(triviaCorrect(item.options[item.answer]));
     } else {
-      speak(`Errou! A resposta correta é ${letters[item.answer]}: ${item.options[item.answer]}`);
+      speak(triviaWrong(letters[item.answer], item.options[item.answer]));
     }
   };
 
@@ -162,12 +175,12 @@ function RiddlesGame() {
 
   const handleSpeak = useCallback(() => {
     if (!item) return;
-    speak(item.question);
+    speak(riddleScript(item.question));
   }, [item, speak]);
 
   const handleSpeakAnswer = () => {
     if (!item) return;
-    speak(`A resposta é: ${item.answer}`);
+    speak(riddleAnswer(item.answer));
   };
 
   useEffect(() => {
@@ -244,11 +257,11 @@ function StoryGame() {
   const playerNum = (turnIdx % playerCount) + 1;
 
   const handleSpeakOpening = useCallback(() => {
-    speak(`Começo da história: ${story.opening}`);
-  }, [story, speak]);
+    speak(storyScript(story.opening, playerNum, currentTurn));
+  }, [story, playerNum, currentTurn, speak]);
 
   const handleSpeakTurn = useCallback(() => {
-    speak(`É a vez do Jogador ${playerNum}! ${currentTurn}`);
+    speak(storyTurnScript(playerNum, currentTurn));
   }, [playerNum, currentTurn, speak]);
 
   useEffect(() => {
@@ -266,7 +279,8 @@ function StoryGame() {
       setTurnIdx(0);
     } else {
       setTurnIdx(next);
-      setTimeout(() => speak(`É a vez do Jogador ${(next % playerCount) + 1}! ${story.turns[next]}`), 300);
+      const nextPlayer = (next % playerCount) + 1;
+      setTimeout(() => speak(storyTurnScript(nextPlayer, story.turns[next])), 300);
     }
   };
 
@@ -328,9 +342,7 @@ function WordChainGame() {
   const lastLetter = item.startWord.slice(-1);
 
   const handleSpeak = useCallback(() => {
-    speak(
-      `A palavra é ${item.startWord}. A última letra é ${lastLetter}. Quem consegue dizer uma palavra começando com ${lastLetter}?`
-    );
+    speak(wordChainScript(item.startWord, lastLetter));
   }, [item, lastLetter, speak]);
 
   useEffect(() => {
@@ -400,7 +412,7 @@ function WouldYouRatherGame() {
   const item = items[idx];
 
   const handleSpeak = useCallback(() => {
-    speak(`Prefiro ou Prefiro? Opção A: ${item.optionA}. Ou opção B: ${item.optionB}. O que você prefere?`);
+    speak(wouldYouRatherScript(item.optionA, item.optionB));
   }, [item, speak]);
 
   useEffect(() => {
@@ -531,15 +543,10 @@ function ScavengerGame() {
   };
 
   const handleSpeakList = () => {
-    const remaining = items
+    const remainingItems = items
       .filter((_, i) => !found.has(i))
-      .map((it) => it.item)
-      .join('. ');
-    if (remaining) {
-      speak(`Ainda falta encontrar: ${remaining}`);
-    } else {
-      speak('Parabéns! Vocês encontraram tudo!');
-    }
+      .map((it) => it.item);
+    speak(scavengerRemainingScript(remainingItems));
   };
 
   const handleReset = () => {
@@ -633,7 +640,7 @@ function SingAlongGame() {
         if (t <= 1) {
           clearInterval(timerRef.current!);
           setTimerActive(false);
-          speak('Tempo esgotado!');
+          speak(timerDoneScript());
           return 0;
         }
         return t - 1;
@@ -656,13 +663,13 @@ function SingAlongGame() {
   useEffect(() => {
     stopTimer();
     if (!isPaused && item) {
-      const timer = setTimeout(() => speak(item.challenge), 400);
+      const timer = setTimeout(() => speak(singAlongScript(item.challenge)), 400);
       return () => clearTimeout(timer);
     }
   }, [idx, isPaused]);
 
   const handleSpeak = useCallback(() => {
-    speak(item.challenge);
+    speak(singAlongScript(item.challenge));
   }, [item, speak]);
 
   const handleNext = () => {
