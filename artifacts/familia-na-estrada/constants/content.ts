@@ -5,35 +5,12 @@ export interface TriviaQuestion {
   options: string[];
   answer: number;
 }
-
-export interface Riddle {
-  question: string;
-  answer: string;
-}
-
-export interface WouldYouRather {
-  optionA: string;
-  optionB: string;
-}
-
-export interface StoryPrompt {
-  opening: string;
-  turns: string[];
-}
-
-export interface ScavengerItem {
-  item: string;
-}
-
-export interface SingAlongChallenge {
-  challenge: string;
-  hint: string;
-}
-
-export interface WordChainRound {
-  startWord: string;
-  category: string;
-}
+export interface Riddle { question: string; answer: string; }
+export interface WouldYouRather { optionA: string; optionB: string; }
+export interface StoryPrompt { opening: string; turns: string[]; }
+export interface ScavengerItem { item: string; }
+export interface SingAlongChallenge { challenge: string; hint: string; }
+export interface WordChainRound { startWord: string; category: string; }
 
 export const GAME_LABELS: Record<string, string> = {
   trivia: 'Perguntas e Respostas',
@@ -67,9 +44,7 @@ export const AGE_GROUP_RANGE: Record<AgeGroup, string> = {
   aventureiros: '11–14 anos',
 };
 
-// ──────────────────────────────────────────────
-// TRIVIA
-// ──────────────────────────────────────────────
+// ─── TRIVIA ────────────────────────────────────────────────────────────────
 export const TRIVIA: Record<AgeGroup, TriviaQuestion[]> = {
   pequeninos: [
     { question: 'Qual animal faz "au au"?', options: ['Gato', 'Cachorro', 'Vaca', 'Pato'], answer: 1 },
@@ -80,8 +55,28 @@ export const TRIVIA: Record<AgeGroup, TriviaQuestion[]> = {
     { question: 'Onde moram os peixes?', options: ['Na terra', 'No ar', 'Na água', 'No fogo'], answer: 2 },
     { question: 'Qual desses animais voa?', options: ['Peixe', 'Cachorro', 'Passarinho', 'Tartaruga'], answer: 2 },
     { question: 'Quantos olhos tem uma pessoa?', options: ['Um', 'Dois', 'Três', 'Quatro'], answer: 1 },
-    { question: 'Qual animal dorme em casulo antes de virar borboleta?', options: ['Abelha', 'Joaninha', 'Lagarta', 'Grilo'], answer: 2 },
-    { question: 'O que sai quando chove?', options: ['Estrelas', 'Água', 'Fogo', 'Areia'], answer: 1 },
+    { question: 'O que a lagarta vira depois do casulo?', options: ['Mosca', 'Joaninha', 'Borboleta', 'Abelha'], answer: 2 },
+    { question: 'Quantas patas tem um cachorro?', options: ['Duas', 'Quatro', 'Seis', 'Oito'], answer: 1 },
+    { question: 'De que cor é a grama?', options: ['Verde', 'Azul', 'Amarela', 'Vermelha'], answer: 0 },
+    { question: 'O que faz "miau"?', options: ['Pato', 'Gato', 'Cachorro', 'Vaca'], answer: 1 },
+    { question: 'Qual fruta é vermelha e pequena?', options: ['Morango', 'Melancia', 'Laranja', 'Pêra'], answer: 0 },
+    { question: 'O que usamos para ver?', options: ['Ouvidos', 'Olhos', 'Nariz', 'Boca'], answer: 1 },
+    { question: 'Qual animal tem listras pretas e brancas?', options: ['Tigre', 'Leão', 'Zebra', 'Urso'], answer: 2 },
+    { question: 'Quantos lados tem um triângulo?', options: ['Dois', 'Quatro', 'Três', 'Cinco'], answer: 2 },
+    { question: 'O que brilha no céu à noite?', options: ['O sol', 'As estrelas', 'As nuvens', 'O vento'], answer: 1 },
+    { question: 'De que cor é o céu quando faz sol?', options: ['Azul', 'Cinza', 'Preto', 'Verde'], answer: 0 },
+    { question: 'Qual animal pula muito e vive na água?', options: ['Cachorro', 'Gato', 'Sapo', 'Cavalo'], answer: 2 },
+    { question: 'O que sai quando chove?', options: ['Fogo', 'Água', 'Vento', 'Areia'], answer: 1 },
+    { question: 'Qual animal faz mel?', options: ['Formiga', 'Borboleta', 'Abelha', 'Mosca'], answer: 2 },
+    { question: 'O que usamos para escutar?', options: ['Olhos', 'Nariz', 'Ouvidos', 'Mãos'], answer: 2 },
+    { question: 'Qual é o animal maior: cachorro ou elefante?', options: ['Cachorro', 'Elefante', 'São iguais', 'Depende'], answer: 1 },
+    { question: 'Que cor você obtém misturando azul e amarelo?', options: ['Roxo', 'Laranja', 'Verde', 'Rosa'], answer: 2 },
+    { question: 'O que os patos fazem na água?', options: ['Correm', 'Nadam', 'Voam dentro', 'Dormem'], answer: 1 },
+    { question: 'Qual estação do ano é mais quente?', options: ['Inverno', 'Outono', 'Primavera', 'Verão'], answer: 3 },
+    { question: 'Quantas rodas tem um triciclo?', options: ['Duas', 'Três', 'Quatro', 'Uma'], answer: 1 },
+    { question: 'O que a aranha tece?', options: ['Ninho', 'Toca', 'Teia', 'Concha'], answer: 2 },
+    { question: 'Qual animal dá lã?', options: ['Vaca', 'Porco', 'Ovelha', 'Galinha'], answer: 2 },
+    { question: 'De onde vem o leite que tomamos?', options: ['Do pé', 'Da vaca', 'Do mar', 'Da árvore'], answer: 1 },
   ],
   criancas: [
     { question: 'Qual é a capital do Brasil?', options: ['São Paulo', 'Rio de Janeiro', 'Brasília', 'Belo Horizonte'], answer: 2 },
@@ -94,6 +89,26 @@ export const TRIVIA: Record<AgeGroup, TriviaQuestion[]> = {
     { question: 'Qual animal é o mais rápido na terra?', options: ['Leão', 'Guepardo', 'Cavalo', 'Leopardo'], answer: 1 },
     { question: 'Quantos lados tem um hexágono?', options: ['Quatro', 'Cinco', 'Seis', 'Sete'], answer: 2 },
     { question: 'Qual instrumento tem teclas brancas e pretas?', options: ['Violino', 'Piano', 'Flauta', 'Guitarra'], answer: 1 },
+    { question: 'Qual planeta fica mais próximo do Sol?', options: ['Mercúrio', 'Vênus', 'Terra', 'Marte'], answer: 0 },
+    { question: 'Qual é a moeda do Brasil?', options: ['Peso', 'Real', 'Dólar', 'Euro'], answer: 1 },
+    { question: 'Em que cidade fica a Torre Eiffel?', options: ['Paris', 'Roma', 'Londres', 'Berlim'], answer: 0 },
+    { question: 'Qual animal é o mais pesado do mundo?', options: ['Elefante africano', 'Rinoceronte', 'Hipopótamo', 'Baleia azul'], answer: 3 },
+    { question: 'O que é fotossíntese?', options: ['Como animais respiram', 'Como plantas fazem alimento', 'Como rochas se formam', 'Como rios nascem'], answer: 1 },
+    { question: 'Quem foi Santos Dumont?', options: ['Um poeta brasileiro', 'Inventor do avião', 'Presidente do Brasil', 'Jogador de futebol'], answer: 1 },
+    { question: 'Qual é o maior deserto do mundo?', options: ['Saara', 'Atacama', 'Gobi', 'Kalahari'], answer: 0 },
+    { question: 'Quantos meses tem um ano?', options: ['Dez', 'Onze', 'Doze', 'Treze'], answer: 2 },
+    { question: 'Qual é o osso mais longo do corpo humano?', options: ['Rádio', 'Úmero', 'Fêmur', 'Tíbia'], answer: 2 },
+    { question: 'Em que continente fica o Brasil?', options: ['Europa', 'América do Sul', 'África', 'Ásia'], answer: 1 },
+    { question: 'Quantos lados tem um octógono?', options: ['Seis', 'Sete', 'Oito', 'Nove'], answer: 2 },
+    { question: 'Qual é o gás que respiramos principalmente?', options: ['Oxigênio', 'Nitrogênio', 'CO2', 'Hidrogênio'], answer: 0 },
+    { question: 'Em que ano acabou a Segunda Guerra Mundial?', options: ['1939', '1942', '1945', '1950'], answer: 2 },
+    { question: 'Quanto é a raiz quadrada de 144?', options: ['11', '12', '13', '14'], answer: 1 },
+    { question: 'Qual país ganhou mais Copas do Mundo de futebol?', options: ['Alemanha', 'Argentina', 'Brasil', 'Itália'], answer: 2 },
+    { question: 'Como se chama o processo de transformação de uma lagarta em borboleta?', options: ['Hibernação', 'Fotossíntese', 'Metamorfose', 'Germinação'], answer: 2 },
+    { question: 'Qual é o maior continente do mundo?', options: ['África', 'América', 'Ásia', 'Europa'], answer: 2 },
+    { question: 'Quantas horas tem um dia?', options: ['12', '18', '24', '36'], answer: 2 },
+    { question: 'O que estuda a Astronomia?', options: ['Os animais', 'Os astros e o universo', 'Os mares', 'As plantas'], answer: 1 },
+    { question: 'Qual é o instrumento de vento mais grave de uma orquestra?', options: ['Flauta', 'Oboé', 'Trombone', 'Tuba'], answer: 3 },
   ],
   aventureiros: [
     { question: 'Em que ano o Brasil foi descoberto pelos portugueses?', options: ['1492', '1500', '1520', '1530'], answer: 1 },
@@ -104,27 +119,57 @@ export const TRIVIA: Record<AgeGroup, TriviaQuestion[]> = {
     { question: 'Qual é a fórmula química da água?', options: ['CO2', 'H2O', 'O2', 'NaCl'], answer: 1 },
     { question: 'Em que continente fica o Egito?', options: ['Ásia', 'Europa', 'América', 'África'], answer: 3 },
     { question: 'Qual foi o primeiro astronauta a pisar na Lua?', options: ['Yuri Gagarin', 'Neil Armstrong', 'Buzz Aldrin', 'John Glenn'], answer: 1 },
-    { question: 'Qual é o rio mais longo do mundo?', options: ['Rio Nilo', 'Rio Amazonas', 'Rio Mississipi', 'Rio Yangtzé'], answer: 0 },
+    { question: 'Qual é o rio mais extenso do mundo?', options: ['Rio Nilo', 'Rio Amazonas', 'Rio Mississipi', 'Rio Yangtzé'], answer: 0 },
     { question: 'Em que país nasceu Albert Einstein?', options: ['Áustria', 'Suíça', 'Alemanha', 'Estados Unidos'], answer: 2 },
+    { question: 'Qual é o menor país do mundo?', options: ['Mônaco', 'Vaticano', 'San Marino', 'Liechtenstein'], answer: 1 },
+    { question: 'O que é DNA?', options: ['Um vírus perigoso', 'A molécula que carrega informação genética', 'Um tipo de proteína', 'Um mineral raro'], answer: 1 },
+    { question: 'Quem foi Tiradentes?', options: ['Um rei português', 'Herói da Inconfidência Mineira', 'Primeiro presidente do Brasil', 'Um poeta romântico'], answer: 1 },
+    { question: 'Em que ano foi proclamada a República do Brasil?', options: ['1822', '1850', '1889', '1900'], answer: 2 },
+    { question: 'Qual é o principal gás do efeito estufa?', options: ['CO2', 'Oxigênio', 'Nitrogênio', 'Metano'], answer: 0 },
+    { question: 'Em que país fica Machu Picchu?', options: ['Chile', 'Peru', 'Bolívia', 'Colômbia'], answer: 1 },
+    { question: 'Qual é o maior órgão do corpo humano?', options: ['Fígado', 'Pulmão', 'Pele', 'Intestino'], answer: 2 },
+    { question: 'Quem escreveu Dom Casmurro?', options: ['Jorge Amado', 'Machado de Assis', 'José de Alencar', 'Clarice Lispector'], answer: 1 },
+    { question: 'Em que ano foi abolida a escravidão no Brasil?', options: ['1850', '1870', '1888', '1900'], answer: 2 },
+    { question: 'Qual era a primeira capital do Brasil?', options: ['Salvador', 'Ouro Preto', 'Rio de Janeiro', 'Brasília'], answer: 0 },
+    { question: 'Qual é o número atômico do Carbono?', options: ['4', '6', '8', '12'], answer: 1 },
+    { question: 'O que causa as marés?', options: ['O vento', 'Atração gravitacional da Lua', 'As correntes oceânicas', 'O aquecimento solar'], answer: 1 },
+    { question: 'Em que século viveu Leonardo da Vinci?', options: ['XIV', 'XV-XVI', 'XVII', 'XVIII'], answer: 1 },
+    { question: 'Qual é a velocidade da luz (aproximada)?', options: ['30.000 km/s', '300.000 km/s', '3.000.000 km/s', '3.000 km/s'], answer: 1 },
+    { question: 'O que estuda a Geologia?', options: ['Os astros', 'As rochas e a estrutura da Terra', 'Os seres vivos', 'Os genes'], answer: 1 },
+    { question: 'Quem foi Simón Bolívar?', options: ['Rei da Espanha', 'Libertador da América do Sul', 'Imperador do México', 'Fundador dos EUA'], answer: 1 },
+    { question: 'Em que país fica a Muralha da China?', options: ['Japão', 'Coreia', 'China', 'Mongólia'], answer: 2 },
+    { question: 'Qual é o gás que as plantas absorvem para fazer fotossíntese?', options: ['Oxigênio', 'Nitrogênio', 'CO2', 'Hidrogênio'], answer: 2 },
+    { question: 'O que é uma República?', options: ['País com rei ou rainha', 'Sistema de governo sem monarca hereditário', 'Ditadura militar', 'País sem governo'], answer: 1 },
+    { question: 'Qual filósofo grego disse "Conhece-te a ti mesmo"?', options: ['Platão', 'Aristóteles', 'Sócrates', 'Heráclito'], answer: 2 },
   ],
 };
 
-// ──────────────────────────────────────────────
-// CHARADAS
-// ──────────────────────────────────────────────
+// ─── CHARADAS ───────────────────────────────────────────────────────────────
 export const RIDDLES: Record<AgeGroup, Riddle[]> = {
   pequeninos: [
     { question: 'Tem dentes mas não morde. O que é?', answer: 'Pente!' },
     { question: 'Tenho pescoço mas não tenho cabeça. O que sou?', answer: 'Garrafa!' },
-    { question: 'O que é, o que é: quanto mais seco, mais molhado fica?', answer: 'A toalha!' },
-    { question: 'Sobe a serra e não tem pé. O que é?', answer: 'Fumaça!' },
-    { question: 'Tenho asas mas não sou pássaro, levo pessoas mas não tenho pernas. O que sou?', answer: 'Avião!' },
-    { question: 'Quando está dentro é vermelho, quando está fora é verde. O que é?', answer: 'Melancia!' },
     { question: 'O que cai em pé e corre deitado?', answer: 'A chuva!' },
-    { question: 'Tenho olhos mas não vejo, tenho nariz mas não cheiro. O que sou?', answer: 'Rosto de boneco!' },
+    { question: 'Sobe a serra e não tem pé. O que é?', answer: 'Fumaça!' },
+    { question: 'Tenho asas mas não sou pássaro. Levo pessoas mas não tenho pernas. O que sou?', answer: 'Avião!' },
+    { question: 'Quando está dentro é vermelho, quando está fora é verde. O que é?', answer: 'Melancia!' },
+    { question: 'Tenho olhos mas não vejo. Tenho nariz mas não cheiro. O que sou?', answer: 'Rosto de boneco!' },
+    { question: 'Quanto mais me lavo, mais suja fico. O que sou?', answer: 'Água!' },
+    { question: 'Tenho folhas mas não sou árvore. Tenho páginas mas não sou livro? Ah, sou livro sim! Mas o que é cheio de folhas e mora no jardim?', answer: 'Uma árvore ou planta!' },
+    { question: 'Vivo na floresta, sou branca por fora e preta por dentro quando você abre. Sou uma comida! O que sou?', answer: 'Coco!' },
+    { question: 'Tenho bigodes mas não sou gato. Vivo no rio e nado. O que sou?', answer: 'Peixe-gato!' },
+    { question: 'Posso ser dura ou mole, tenho sabor doce, e crianças adoram. O que sou?', answer: 'Bala ou doce!' },
+    { question: 'Sou redondo, quico, quico, boto em gol! O que sou?', answer: 'Bola!' },
+    { question: 'Tenho quatro pernas mas não ando, e todo mundo senta em mim. O que sou?', answer: 'Cadeira!' },
+    { question: 'Sou pequena, voejo de flor em flor e sou colorida. O que sou?', answer: 'Borboleta!' },
+    { question: 'Todo mundo precisa de mim para dormir, sou macia e fico na cama. O que sou?', answer: 'Travesseiro!' },
+    { question: 'Sou fria, colorida e derreto quando faz calor. O que sou?', answer: 'Sorvete!' },
+    { question: 'Tenho gravatas mas não sou homem de escritório. Tenho pescoço comprido. O que sou?', answer: 'Girafa!' },
+    { question: 'Sou feita de areia, fico na praia, e você constrói castelos com mim. O que sou?', answer: 'Areia!' },
+    { question: 'Brilho muito à noite, mas de dia desapareço. Sou muitas no céu. O que somos?', answer: 'Estrelas!' },
   ],
   criancas: [
-    { question: 'Quanto mais paredes construo, mais portas aparecem. O que sou?', answer: 'Labirinto!' },
+    { question: 'Quanto mais seco, mais molhado fico. O que sou?', answer: 'Toalha!' },
     { question: 'Nasço grande e morro pequeno. O que sou?', answer: 'Vela!' },
     { question: 'Falo todas as línguas mas nunca aprendi nenhuma. O que sou?', answer: 'Eco!' },
     { question: 'Quanto mais você me tira, maior fico. O que sou?', answer: 'Buraco!' },
@@ -132,70 +177,72 @@ export const RIDDLES: Record<AgeGroup, Riddle[]> = {
     { question: 'O que tem quatro pernas de manhã, duas ao meio-dia e três à noite?', answer: 'O ser humano!' },
     { question: 'Quanto mais me encho, mais leve fico. O que sou?', answer: 'Balão!' },
     { question: 'Corro mas não tenho pernas, tenho boca mas não falo. O que sou?', answer: 'Rio!' },
+    { question: 'Posso voar sem asas e chorar sem olhos. O que sou?', answer: 'Nuvem!' },
+    { question: 'Tenho agulha mas não coso. Fico no chão da floresta. O que sou?', answer: 'Pinheiro (folhas como agulhas)!' },
+    { question: 'Sou longo, verde e fico em cerca. Meu interior é vermelho quando crescido. O que sou?', answer: 'Pimentão!' },
+    { question: 'Tenho dentes de aço e como madeira para o almoço. O que sou?', answer: 'Serra!' },
+    { question: 'Sou sempre igual mas nunca me repito. O que sou?', answer: 'Uma data do calendário!' },
+    { question: 'Viajo por todo o mundo mas fico sempre no mesmo lugar. O que sou?', answer: 'Mapa ou globo!' },
+    { question: 'Quanto mais paredes construo, mais portas aparecem. O que sou?', answer: 'Labirinto!' },
+    { question: 'Tenho um olho mas não enxergo. O que sou?', answer: 'Agulha!' },
+    { question: 'Subo mas nunca desço. O que sou?', answer: 'A idade!' },
+    { question: 'Tenho muitas teclas mas não sou piano. Tenho letras mas não sou livro. O que sou?', answer: 'Teclado de computador!' },
+    { question: 'Sou transparente, estou em todo lugar, e você morre sem mim em minutos. O que sou?', answer: 'Ar!' },
+    { question: 'Tenho cauda e asas mas não sou pássaro. Vou para cima e desço num fio. O que sou?', answer: 'Pipa ou papagaio de papel!' },
   ],
   aventureiros: [
-    { question: 'Sou sempre igual mas nunca me repito. O que sou?', answer: 'Uma data do calendário!' },
+    { question: 'Quanto mais paredes construo, mais portas aparecem. O que sou?', answer: 'Labirinto!' },
     { question: 'Ando sem pernas, corro sem braços. O que sou?', answer: 'O tempo!' },
-    { question: 'Tenho um olho mas não enxergo. O que sou?', answer: 'Agulha!' },
     { question: 'Sou da terra e voo pelos ares, mas não sou pássaro nem inseto. O que sou?', answer: 'Poeira no vento!' },
-    { question: 'Ando de cabeça para baixo e nunca me canso. O que sou?', answer: 'Pregos na sola do sapato... ou morcego!' },
     { question: 'Posso ser quebrado sem ser tocado e perdido sem ser achado. O que sou?', answer: 'Silêncio!' },
+    { question: 'Tenho cidades mas não tenho casas, montanhas mas não tenho árvores. O que sou?', answer: 'Mapa!' },
     { question: 'Quanto mais tiro, mais deixo. O que sou?', answer: 'Rastro!' },
     { question: 'Sou mais fácil de entrar do que de sair. O que sou?', answer: 'Problema!' },
+    { question: 'Falo sem boca, escuto sem ouvidos, não tenho corpo mas ganho vida com o vento. O que sou?', answer: 'Eco!' },
+    { question: 'Tenho dentes de aço, como madeira para o almoço e metal para o jantar. O que sou?', answer: 'Serra industrial!' },
+    { question: 'Sou sempre à sua frente quando você caminha, mas nunca pode me tocar. O que sou?', answer: 'Horizonte!' },
+    { question: 'Quanto mais você me estuda, mais mistérios surgem. O que sou?', answer: 'O universo!' },
+    { question: 'Nasço duas vezes e morro uma. O que sou?', answer: 'Ser humano (nasce e renasce em experiências, morre uma vez)!' },
+    { question: 'Sou a mãe de todas as guerras e a filha de todas as pazes. O que sou?', answer: 'A política!' },
+    { question: 'Sou um paradoxo: quanto mais tenho, menos peso. O que sou?', answer: 'Buracos em uma esponja!' },
+    { question: 'Posso aprisionar sem grades e libertar sem chaves. O que sou?', answer: 'A mente!' },
+    { question: 'Todos me querem, ninguém me guarda. Todos me gastam, ninguém me poupa de verdade. O que sou?', answer: 'O tempo!' },
+    { question: 'Sou invisível mas todos me sentem, especialmente quando não estou. O que sou?', answer: 'O ar!' },
+    { question: 'Tenho começo, meio e fim, mas não sou uma história. O que sou?', answer: 'O alfabeto!' },
+    { question: 'Mudo de forma mas nunca de substância quando congelo ou evaporo. O que sou?', answer: 'A água!' },
+    { question: 'Sou a sombra da luz e a luz da sombra. Existo apenas na fronteira entre dois opostos. O que sou?', answer: 'O crepúsculo!' },
   ],
 };
 
-// ──────────────────────────────────────────────
-// CONSTRUÇÃO DE HISTÓRIA
-// ──────────────────────────────────────────────
+// ─── CONSTRUÇÃO DE HISTÓRIA ─────────────────────────────────────────────────
 export const STORIES: Record<AgeGroup, StoryPrompt[]> = {
   pequeninos: [
-    {
-      opening: 'Era uma vez um dragãozinho bebê que não conseguia soltar fogo. Um dia, ele decidiu...',
-      turns: ['O jogador 1 continua a história!', 'O jogador 2 adiciona algo incrível!', 'O jogador 3 cria uma surpresa!', 'O jogador 4 inventa o final!'],
-    },
-    {
-      opening: 'A formiguinha Lili encontrou uma porta mágica no jardim. Quando ela abriu, viu...',
-      turns: ['O jogador 1 descreve o que Lili viu!', 'O jogador 2 faz algo acontecer!', 'O jogador 3 traz um novo personagem!', 'O jogador 4 termina a aventura!'],
-    },
-    {
-      opening: 'O cachorrinho Bolinha descobriu que podia falar com os animais. O primeiro animal que ele encontrou foi...',
-      turns: ['O jogador 1 continua!', 'O jogador 2 adiciona um problema!', 'O jogador 3 resolve o problema!', 'O jogador 4 cria o final feliz!'],
-    },
+    { opening: 'Era uma vez um dragãozinho bebê que não conseguia soltar fogo. Um dia, ele decidiu...', turns: ['Jogador 1: O que o dragão decidiu fazer?', 'Jogador 2: Quem ajudou o dragão?', 'Jogador 3: O que aconteceu de surpresa?', 'Jogador 4: Como terminou a história?'] },
+    { opening: 'A formiguinha Lili encontrou uma porta mágica no jardim. Quando ela abriu, viu...', turns: ['Jogador 1: O que Lili viu?', 'Jogador 2: O que aconteceu depois?', 'Jogador 3: Quem apareceu para ajudar?', 'Jogador 4: Como a formiguinha voltou para casa?'] },
+    { opening: 'O cachorrinho Bolinha descobriu que podia falar com os animais. O primeiro animal que ele encontrou foi...', turns: ['Jogador 1: Qual animal e o que disse?', 'Jogador 2: Onde eles foram juntos?', 'Jogador 3: Qual problema encontraram?', 'Jogador 4: Como resolveram?'] },
+    { opening: 'A princesa do arco-íris perdeu suas cores. Sem elas, o mundo ficou cinza. Ela foi buscar ajuda com...', turns: ['Jogador 1: Com quem ela foi?', 'Jogador 2: Onde encontraram as cores?', 'Jogador 3: O que o vilão fez?', 'Jogador 4: Como as cores voltaram?'] },
+    { opening: 'Um ursinho encontrou uma mochila mágica que tinha tudo que ele precisava. Um dia, ele abriu e saiu...', turns: ['Jogador 1: O que saiu da mochila?', 'Jogador 2: Para que serviu?', 'Jogador 3: Quem mais queria a mochila?', 'Jogador 4: O que o ursinho decidiu fazer?'] },
+    { opening: 'Numa fazenda muito especial, todos os animais podiam voar, menos a galinha Cacarenga. Ela foi pedir ajuda para...', turns: ['Jogador 1: Para quem ela pediu?', 'Jogador 2: O que tentaram fazer?', 'Jogador 3: Que surpresa aconteceu?', 'Jogador 4: A galinha aprendeu a voar?'] },
   ],
   criancas: [
-    {
-      opening: 'A professora entrou na sala e anunciou: "Hoje faremos uma viagem especial!" Todos ficaram surpresos quando...',
-      turns: ['O jogador 1 continua a história!', 'O jogador 2 cria um obstáculo!', 'O jogador 3 ajuda os personagens!', 'O jogador 4 cria o final!'],
-    },
-    {
-      opening: 'No fundo do oceano havia uma cidade escondida. Ninguém sabia disso até que um menino curioso chamado Pedro...',
-      turns: ['O jogador 1 conta o que Pedro descobriu!', 'O jogador 2 apresenta um personagem novo!', 'O jogador 3 cria o desafio maior!', 'O jogador 4 resolve tudo!'],
-    },
-    {
-      opening: 'O astronauta acordou na estação espacial e percebeu que estava completamente sozinho. Então ele viu algo impossível pela janela...',
-      turns: ['O jogador 1 descreve o que ele viu!', 'O jogador 2 adiciona tensão!', 'O jogador 3 cria uma reviravolta!', 'O jogador 4 termina a aventura!'],
-    },
+    { opening: 'A professora entrou na sala e anunciou: "Hoje faremos uma viagem especial!" Todos ficaram surpresos quando...', turns: ['Jogador 1: Para onde foram?', 'Jogador 2: O que encontraram lá?', 'Jogador 3: Qual foi o desafio?', 'Jogador 4: O que trouxeram de volta?'] },
+    { opening: 'No fundo do oceano havia uma cidade escondida. Ninguém sabia disso até que um menino curioso chamado Pedro...', turns: ['Jogador 1: O que Pedro descobriu?', 'Jogador 2: Quem ele conheceu?', 'Jogador 3: Qual perigo enfrentou?', 'Jogador 4: Como a história terminou?'] },
+    { opening: 'O astronauta acordou na estação espacial e percebeu que estava sozinho. Então ele viu algo impossível pela janela...', turns: ['Jogador 1: O que ele viu?', 'Jogador 2: O que ele decidiu fazer?', 'Jogador 3: O que encontrou lá fora?', 'Jogador 4: Como voltou para a Terra?'] },
+    { opening: 'A biblioteca da cidade guardava um segredo há 200 anos. Quando Mariana abriu o livro mais antigo...', turns: ['Jogador 1: O que havia no livro?', 'Jogador 2: Para onde o livro a levou?', 'Jogador 3: Quem mais sabia do segredo?', 'Jogador 4: O segredo foi revelado para todos?'] },
+    { opening: 'O mapa do tesouro apareceu embaixo da cama de Lucas numa manhã de sábado. O X marcava o lugar...', turns: ['Jogador 1: Onde ficava o X?', 'Jogador 2: Quem foi com Lucas?', 'Jogador 3: Que obstáculo encontraram?', 'Jogador 4: O que estava no tesouro?'] },
+    { opening: 'Num pequeno vilarejo, toda vez que chovia, as pessoas esqueciam uma memória. Só Sofia sabia o motivo...', turns: ['Jogador 1: Por que isso acontecia?', 'Jogador 2: O que Sofia fez para resolver?', 'Jogador 3: Quem tentou impedi-la?', 'Jogador 4: As memórias voltaram?'] },
   ],
   aventureiros: [
-    {
-      opening: 'A jovem cientista descobriu uma fórmula que poderia mudar o mundo, mas havia um problema: ela só funcionava se...',
-      turns: ['O jogador 1 explica a condição!', 'O jogador 2 apresenta o vilão!', 'O jogador 3 revela um segredo!', 'O jogador 4 cria o clímax e o final!'],
-    },
-    {
-      opening: 'A última mensagem do explorador dizia: "Encontrei algo impossível no coração da floresta. Se alguém ler isso..." Depois, silêncio.',
-      turns: ['O jogador 1 conta quem encontrou a mensagem!', 'O jogador 2 descreve a floresta!', 'O jogador 3 revela o segredo do explorador!', 'O jogador 4 decide o destino de todos!'],
-    },
-    {
-      opening: 'O músico chegou à cidade onde ninguém tinha memórias além de 24 horas. Para sobreviver, ele precisava...',
-      turns: ['O jogador 1 conta o plano do músico!', 'O jogador 2 cria uma complicação!', 'O jogador 3 apresenta um aliado inesperado!', 'O jogador 4 termina a história!'],
-    },
+    { opening: 'A jovem cientista descobriu uma fórmula que poderia mudar o mundo, mas ela só funcionava se...', turns: ['Jogador 1: Qual era a condição?', 'Jogador 2: Quem queria roubar a fórmula?', 'Jogador 3: Qual foi a reviravolta?', 'Jogador 4: O que aconteceu com a descoberta?'] },
+    { opening: 'A última mensagem do explorador dizia: "Encontrei algo impossível no coração da floresta. Se alguém ler isso..." Depois, silêncio.', turns: ['Jogador 1: Quem encontrou a mensagem?', 'Jogador 2: O que havia na floresta?', 'Jogador 3: O explorador ainda estava vivo?', 'Jogador 4: O que decidiram fazer?'] },
+    { opening: 'O músico chegou à cidade onde ninguém tinha memórias além de 24 horas. Para sobreviver, ele precisava...', turns: ['Jogador 1: O que o músico precisava fazer?', 'Jogador 2: Quem ele encontrou que o ajudou?', 'Jogador 3: Qual foi o custo do plano?', 'Jogador 4: As memórias da cidade foram restauradas?'] },
+    { opening: 'Em 2089, a Terra estava em paz — até que os satélites captaram um sinal de origem desconhecida. A mensagem dizia...', turns: ['Jogador 1: O que a mensagem dizia?', 'Jogador 2: Quem foi investigar?', 'Jogador 3: O que eles encontraram?', 'Jogador 4: Como a humanidade reagiu?'] },
+    { opening: 'A arqueóloga encontrou uma câmara selada há três mil anos. Dentro dela havia algo que contradiz tudo que sabemos sobre história...', turns: ['Jogador 1: O que havia na câmara?', 'Jogador 2: Quem tentou esconder a descoberta?', 'Jogador 3: Como ela escapou?', 'Jogador 4: O que isso mudou no mundo?'] },
+    { opening: 'Dois rivais foram bloqueados juntos numa ilha deserta após um naufrágio. Para sobreviver, precisariam...', turns: ['Jogador 1: O que eles precisavam fazer?', 'Jogador 2: Qual foi o primeiro grande conflito?', 'Jogador 3: O que os aproximou?', 'Jogador 4: Foram resgatados? O que escolheram ao voltar?'] },
   ],
 };
 
-// ──────────────────────────────────────────────
-// CADEIA DE PALAVRAS
-// ──────────────────────────────────────────────
+// ─── CADEIA DE PALAVRAS ─────────────────────────────────────────────────────
 export const WORD_CHAINS: Record<AgeGroup, WordChainRound[]> = {
   pequeninos: [
     { startWord: 'ELEFANTE', category: 'Animais' },
@@ -204,10 +251,20 @@ export const WORD_CHAINS: Record<AgeGroup, WordChainRound[]> = {
     { startWord: 'ARVORE', category: 'Natureza' },
     { startWord: 'ESTRELA', category: 'Espaço' },
     { startWord: 'ABACAXI', category: 'Frutas' },
-    { startWord: 'IGLU', category: 'Lugares' },
     { startWord: 'UVA', category: 'Frutas' },
     { startWord: 'AMIGO', category: 'Pessoas' },
     { startWord: 'ORCA', category: 'Animais' },
+    { startWord: 'AMEIXA', category: 'Frutas' },
+    { startWord: 'ARARA', category: 'Animais' },
+    { startWord: 'ABÓBORA', category: 'Vegetais' },
+    { startWord: 'ABELHA', category: 'Insetos' },
+    { startWord: 'ALFACE', category: 'Vegetais' },
+    { startWord: 'ERVILHA', category: 'Vegetais' },
+    { startWord: 'AVIÃO', category: 'Transportes' },
+    { startWord: 'ÔNIBUS', category: 'Transportes' },
+    { startWord: 'SAPO', category: 'Animais' },
+    { startWord: 'OVO', category: 'Comidas' },
+    { startWord: 'OSSO', category: 'Corpo' },
   ],
   criancas: [
     { startWord: 'BRASIL', category: 'Países' },
@@ -220,36 +277,64 @@ export const WORD_CHAINS: Record<AgeGroup, WordChainRound[]> = {
     { startWord: 'AMSTERDAM', category: 'Cidades' },
     { startWord: 'MOSAICO', category: 'Arte' },
     { startWord: 'ORIGAMI', category: 'Arte' },
+    { startWord: 'ISOSCELES', category: 'Matemática' },
+    { startWord: 'SHAKESPEARE', category: 'Literatura' },
+    { startWord: 'ESQUELETO', category: 'Ciências' },
+    { startWord: 'OLIMPIADAS', category: 'Esportes' },
+    { startWord: 'SUBMARINO', category: 'Transportes' },
+    { startWord: 'OXIGENIO', category: 'Química' },
+    { startWord: 'ONDAS', category: 'Física' },
+    { startWord: 'SAFARI', category: 'Aventura' },
+    { startWord: 'IGUANA', category: 'Animais' },
+    { startWord: 'AVALANCHE', category: 'Natureza' },
   ],
   aventureiros: [
     { startWord: 'FILOSOFIA', category: 'Sabedoria' },
     { startWord: 'ARQUEOLOGIA', category: 'Ciência' },
-    { startWord: 'ANATOMIA', category: 'Ciência' },
+    { startWord: 'ANATOMIA', category: 'Medicina' },
     { startWord: 'ALGORITMO', category: 'Tecnologia' },
-    { startWord: 'ORCHESTRA', category: 'Música' },
+    { startWord: 'ORQUESTRA', category: 'Música' },
     { startWord: 'ASTROLOGIA', category: 'Mistério' },
-    { startWord: 'ABISMO', category: 'Natureza' },
-    { startWord: 'OPTICA', category: 'Ciência' },
-    { startWord: 'ASTROFISICA', category: 'Ciência' },
     { startWord: 'ALQUIMIA', category: 'História' },
+    { startWord: 'ASTROFISICA', category: 'Ciência' },
+    { startWord: 'ABISMO', category: 'Natureza' },
+    { startWord: 'OPTICA', category: 'Física' },
+    { startWord: 'AMEACA', category: 'Conceitos' },
+    { startWord: 'ALGEBRA', category: 'Matemática' },
+    { startWord: 'ANTIMATERIA', category: 'Física' },
+    { startWord: 'ARISTOCRACIA', category: 'Política' },
+    { startWord: 'ABSTRATO', category: 'Arte' },
+    { startWord: 'ONTOLOGIA', category: 'Filosofia' },
+    { startWord: 'AXIOMA', category: 'Matemática' },
+    { startWord: 'ABOLICAO', category: 'História' },
+    { startWord: 'OLIGARQUIA', category: 'Política' },
+    { startWord: 'ANARQUIA', category: 'Política' },
   ],
 };
 
-// ──────────────────────────────────────────────
-// PREFIRO OU PREFIRO
-// ──────────────────────────────────────────────
+// ─── PREFIRO OU PREFIRO ──────────────────────────────────────────────────────
 export const WOULD_YOU_RATHER: Record<AgeGroup, WouldYouRather[]> = {
   pequeninos: [
     { optionA: 'Comer pizza', optionB: 'Comer sorvete' },
     { optionA: 'Ser um super-herói', optionB: 'Ser uma princesa ou príncipe' },
     { optionA: 'Ter um cachorro', optionB: 'Ter um gato' },
     { optionA: 'Ir à praia', optionB: 'Ir ao parque de diversões' },
-    { optionA: 'Comer brócolis por um mês', optionB: 'Nunca mais comer doce' },
     { optionA: 'Ter superpoder de voar', optionB: 'Ter superpoder de invisibilidade' },
     { optionA: 'Ser um dinossauro', optionB: 'Ser um unicórnio' },
     { optionA: 'Morar embaixo do mar', optionB: 'Morar nas nuvens' },
     { optionA: 'Comer macarrão com chocolate', optionB: 'Beber suco de espinafre' },
     { optionA: 'Ter 10 irmãos', optionB: 'Ser filho único para sempre' },
+    { optionA: 'Nunca precisar tomar banho', optionB: 'Tomar banho 5 vezes por dia' },
+    { optionA: 'Ter um dragão de estimação', optionB: 'Ter um dinossauro de estimação' },
+    { optionA: 'Falar a língua dos animais', optionB: 'Falar todas as línguas humanas' },
+    { optionA: 'Viver dentro de um castelo de areia', optionB: 'Viver dentro de uma casa de doces' },
+    { optionA: 'Ser pequeno como uma formiga', optionB: 'Ser grande como um elefante' },
+    { optionA: 'Comer somente doces por uma semana', optionB: 'Comer somente legumes por uma semana' },
+    { optionA: 'Nadar com golfinhos', optionB: 'Voar com águias' },
+    { optionA: 'Ter cabelo de arco-íris', optionB: 'Ter olhos que mudam de cor' },
+    { optionA: 'Poder pular como canguru', optionB: 'Poder correr como guepardo' },
+    { optionA: 'Ter um castelo de gelo', optionB: 'Ter uma casa na árvore' },
+    { optionA: 'Só poder andar pulando', optionB: 'Só poder se mover girando' },
   ],
   criancas: [
     { optionA: 'Voar como um pássaro', optionB: 'Respirar embaixo d\'água como peixe' },
@@ -259,27 +344,45 @@ export const WOULD_YOU_RATHER: Record<AgeGroup, WouldYouRather[]> = {
     { optionA: 'Não usar celular por um mês', optionB: 'Comer a mesma comida todo dia por um mês' },
     { optionA: 'Saber falar todos os idiomas', optionB: 'Saber tocar todos os instrumentos' },
     { optionA: 'Voltar ao passado', optionB: 'Ir ao futuro' },
-    { optionA: 'Ter um dragão de estimação', optionB: 'Ter um robô assistente' },
+    { optionA: 'Ter um robô assistente', optionB: 'Ter um computador que adivinha seus pensamentos' },
     { optionA: 'Nunca precisar dormir', optionB: 'Nunca sentir fome' },
-    { optionA: 'Ser o jogador mais habilidoso do Brasil', optionB: 'Ser o artista mais famoso do país' },
+    { optionA: 'Ser o melhor atleta do Brasil', optionB: 'Ser o artista mais famoso do país' },
+    { optionA: 'Poder pausar o tempo', optionB: 'Poder rebobinar o tempo 10 minutos' },
+    { optionA: 'Ter memória perfeita', optionB: 'Aprender qualquer coisa em um dia' },
+    { optionA: 'Viver numa floresta mágica', optionB: 'Viver numa cidade flutuante' },
+    { optionA: 'Ser membro dos Vingadores', optionB: 'Ser bruxo de Hogwarts' },
+    { optionA: 'Comer somente fast food pela vida toda', optionB: 'Comer somente vegetais pela vida toda' },
+    { optionA: 'Ter uma escola só com matérias que você adora', optionB: 'Não ter escola e aprender por viagens' },
+    { optionA: 'Ser famoso na internet', optionB: 'Ser famoso no esporte' },
+    { optionA: 'Poder entrar em qualquer videogame', optionB: 'Poder entrar em qualquer filme' },
+    { optionA: 'Ter um unicórnio real', optionB: 'Ter um pegasus real' },
+    { optionA: 'Ser humano num mundo de animais falantes', optionB: 'Ser animal num mundo de humanos' },
   ],
   aventureiros: [
     { optionA: 'Ser famoso mas sem dinheiro', optionB: 'Ser rico mas completamente desconhecido' },
     { optionA: 'Viver no passado sem tecnologia', optionB: 'Viver no futuro sem nostalgia' },
     { optionA: 'Não ter internet por um ano', optionB: 'Não sair de casa por seis meses' },
     { optionA: 'Descobrir a cura de uma doença grave', optionB: 'Inventar uma fonte de energia limpa infinita' },
-    { optionA: 'Saber o momento exato da própria morte', optionB: 'Nunca saber quando vai morrer mas morrer mais cedo' },
+    { optionA: 'Saber o momento exato da própria morte', optionB: 'Nunca saber mas morrer mais cedo' },
     { optionA: 'Ter toda a sabedoria do mundo', optionB: 'Ter toda a felicidade do mundo' },
-    { optionA: 'Ser o presidente do país por um dia', optionB: 'Ser um astronauta em uma missão espacial real' },
+    { optionA: 'Ser o presidente do país por um dia', optionB: 'Ser astronauta em missão real' },
     { optionA: 'Esquecer completamente sua infância', optionB: 'Nunca poder fazer novos amigos' },
-    { optionA: 'Morar sozinho em uma ilha paradisíaca', optionB: 'Morar em uma cidade movimentada com seus amigos' },
+    { optionA: 'Morar sozinho numa ilha paradisíaca', optionB: 'Morar em cidade movimentada com amigos' },
     { optionA: 'Ter o dom de cura para as pessoas', optionB: 'Ter o dom de falar com os animais' },
+    { optionA: 'Poder mudar uma decisão do passado', optionB: 'Poder ver o resultado de qualquer decisão futura' },
+    { optionA: 'Ser lembrado por 1000 anos mas morrer jovem', optionB: 'Viver 200 anos mas ser esquecido' },
+    { optionA: 'Ter 24 horas extras por dia que só você vê', optionB: 'Dormir apenas 2 horas e acordar descansado' },
+    { optionA: 'Descobrir que toda ficção científica é real', optionB: 'Descobrir que toda mitologia é real' },
+    { optionA: 'Poder aprender qualquer habilidade em 24h mas esquecer em uma semana', optionB: 'Aprender devagar mas guardar para sempre' },
+    { optionA: 'Viver em mundo com magia mas sem ciência', optionB: 'Viver em mundo com tecnologia avançada mas sem arte' },
+    { optionA: 'Ser o melhor do mundo em uma coisa', optionB: 'Ser muito bom em tudo' },
+    { optionA: 'Ter acesso a toda informação da humanidade', optionB: 'Ter capacidade de agir sem limitações físicas' },
+    { optionA: 'Poder sentir exatamente o que outra pessoa sente', optionB: 'Poder transmitir exatamente o que você sente' },
+    { optionA: 'Recomeçar a vida com todo seu conhecimento atual', optionB: 'Continuar sua vida mas com saúde perfeita para sempre' },
   ],
 };
 
-// ──────────────────────────────────────────────
-// CAÇA AO TESOURO
-// ──────────────────────────────────────────────
+// ─── CAÇA AO TESOURO ─────────────────────────────────────────────────────────
 export const SCAVENGER: Record<AgeGroup, ScavengerItem[]> = {
   pequeninos: [
     { item: 'Um carro vermelho' },
@@ -294,6 +397,14 @@ export const SCAVENGER: Record<AgeGroup, ScavengerItem[]> = {
     { item: 'Uma bicicleta' },
     { item: 'Um ônibus' },
     { item: 'Uma nuvem em forma de animal' },
+    { item: 'Uma moto' },
+    { item: 'Uma pessoa de chapéu' },
+    { item: 'Um semáforo' },
+    { item: 'Um pássaro voando' },
+    { item: 'Uma loja com placa colorida' },
+    { item: 'Uma criança brincando' },
+    { item: 'Uma flor' },
+    { item: 'Um carro amarelo' },
   ],
   criancas: [
     { item: 'Um trator ou máquina agrícola' },
@@ -308,6 +419,14 @@ export const SCAVENGER: Record<AgeGroup, ScavengerItem[]> = {
     { item: 'Um supermercado' },
     { item: 'Uma banca de jornal' },
     { item: 'Um semáforo piscando' },
+    { item: 'Uma placa de cidade nova' },
+    { item: 'Um posto de saúde ou hospital' },
+    { item: 'Uma praça com banco' },
+    { item: 'Um veículo oficial (policia, bombeiros)' },
+    { item: 'Uma barragem ou açude' },
+    { item: 'Uma fila de pessoas' },
+    { item: 'Um carro elétrico' },
+    { item: 'Uma obra de construção' },
   ],
   aventureiros: [
     { item: 'Um viaduto ou passarela' },
@@ -317,46 +436,73 @@ export const SCAVENGER: Record<AgeGroup, ScavengerItem[]> = {
     { item: 'Uma antena de rádio ou TV' },
     { item: 'Um carro importado raro' },
     { item: 'Um ponto turístico histórico' },
-    { item: 'Um rio poluído (triste mas verdadeiro)' },
     { item: 'Um veículo elétrico' },
     { item: 'Uma câmera de segurança' },
-    { item: 'Uma placa com nome de cidade nova' },
-    { item: 'Um grafite ou arte urbana bonita' },
+    { item: 'Um grafite ou arte urbana' },
+    { item: 'Um painel solar' },
+    { item: 'Um moinho de vento (cata-vento)' },
+    { item: 'Uma loja de produto regional típico' },
+    { item: 'Um rio poluído' },
+    { item: 'Um cemitério histórico' },
+    { item: 'Uma construção abandonada' },
+    { item: 'Um letreiro em língua estrangeira' },
+    { item: 'Uma obra de arte pública' },
+    { item: 'Um edifício com mais de 10 andares' },
+    { item: 'Uma estação ferroviária ou rodoviária' },
   ],
 };
 
-// ──────────────────────────────────────────────
-// DESAFIO MUSICAL
-// ──────────────────────────────────────────────
+// ─── DESAFIO MUSICAL ─────────────────────────────────────────────────────────
 export const SING_ALONG: Record<AgeGroup, SingAlongChallenge[]> = {
   pequeninos: [
     { challenge: 'Cante "Parabéns pra Você" mais rápido que conseguir!', hint: 'Todo mundo junto!' },
     { challenge: 'Cante "Borboletinha" com voz de gigante!', hint: 'Bor-bo-le-ti-nha...' },
-    { challenge: 'Cante "Sapo Não Lava o Pé" mas substitua "sapo" por "jacaré"!', hint: 'Jacaré não lava o pé...' },
+    { challenge: 'Cante "Sapo Não Lava o Pé" mas troque "sapo" por "jacaré"!', hint: 'Jacaré não lava o pé...' },
     { challenge: 'Cante qualquer música só usando a vogal "A"!', hint: 'Aaaa aa aaa...' },
     { challenge: 'Invente uma música sobre o carro em que vocês estão!', hint: 'O carro nosso tem...' },
     { challenge: 'Cante "Atirei o Pau no Gato" mas troque "gato" por "robô"!', hint: 'Atirei o pau no robô...' },
-    { challenge: 'Cante uma música de novela que você conhece!', hint: 'Qualquer uma vale!' },
     { challenge: 'Todo mundo cante "Ciranda Cirandinha" juntos!', hint: 'Ciranda, cirandinha...' },
+    { challenge: 'Cante uma música de desenho animado que você adora!', hint: 'Qualquer abertura vale!' },
+    { challenge: 'Cante "Cabeça, Ombro, Joelho e Pé" super rápido!', hint: 'Cabeça, ombro, joelho e pé...' },
+    { challenge: 'Invente uma música sobre seu animal favorito!', hint: 'Pense no som que ele faz!' },
+    { challenge: 'Cante "Meu Pintinho Amarelinho" com voz de bebê!', hint: 'Piu piu piu...' },
+    { challenge: 'Cante a música que mais você gosta com a boca fechada!', hint: 'Só zumbindo: mmmmm...' },
+    { challenge: 'Todo mundo imite o barulho de 3 animais diferentes!', hint: 'Quem faz mais sons?' },
+    { challenge: 'Cante "A Barata Diz Que Tem" com voz de robô!', hint: 'Voz mecânica e engraçada!' },
+    { challenge: 'Invente uma música sobre a viagem de hoje, com pelo menos 3 palavras que rimeiam!', hint: 'Carro, jarro, bizarro...' },
   ],
   criancas: [
     { challenge: 'Invente uma música sobre a viagem de hoje com pelo menos 4 versos!', hint: 'Mostre criatividade!' },
     { challenge: 'Cante uma música de desenho animado com voz de ópera!', hint: 'Bem dramático!' },
     { challenge: 'Cante "O Leãozinho" do Caetano Veloso!', hint: 'Hoje eu quis falar de amor...' },
-    { challenge: 'Faça um rap de 20 segundos sobre o que você viu na estrada hoje!', hint: 'Vai com ritmo!' },
+    { challenge: 'Faça um rap de 20 segundos sobre o que você viu na estrada!', hint: 'Vai com ritmo!' },
     { challenge: 'Cante qualquer música mas troque todas as palavras por nomes de comida!', hint: 'Exemplo: amor vira pizza' },
     { challenge: 'Cante "Aquarela" do Toquinho com a voz mais bonita que tiver!', hint: 'Numa folha qualquer...' },
-    { challenge: 'Invente uma jingle para um produto imaginário!', hint: 'Como um comercial!' },
+    { challenge: 'Invente um jingle para um produto imaginário!', hint: 'Como um comercial de TV!' },
     { challenge: 'Cante "Pais e Filhos" do Legião Urbana (pelo menos o refrão)!', hint: 'Que mundo louco...' },
+    { challenge: 'Imite a voz de um cantor famoso e cante 30 segundos de uma música!', hint: 'Quem vai reconhecer?' },
+    { challenge: 'Cante uma música mas substitua todas as consoantes pela letra "B"!', hint: 'Budo bundo bom...' },
+    { challenge: 'Todo mundo inventa uma nota musical diferente e canta ao mesmo tempo!', hint: 'Música experimental!' },
+    { challenge: 'Cante uma música de trás para frente, palavra por palavra!', hint: 'Começa pela última!' },
+    { challenge: 'Invente uma música sobre alguém que está no carro agora!', hint: 'Com carinho, sem zoar!' },
+    { challenge: 'Cante uma música brasileira famosa ao estilo de funk!', hint: 'Muda o ritmo completamente!' },
+    { challenge: 'Faça um dueto com a pessoa do seu lado — sem combinar nada antes!', hint: 'Improviso total!' },
   ],
   aventureiros: [
     { challenge: 'Improvise uma música inteira sobre essa viagem — com verso, refrão e ponte!', hint: 'Mostre seu talento!' },
     { challenge: 'Cante uma música popular mas mude a letra para falar sobre carros!', hint: 'Adapte a melodia!' },
     { challenge: 'Faça um battle de rap de 30 segundos contra outra pessoa no carro!', hint: 'Sem ofensas pesadas!' },
-    { challenge: 'Cante "Garota de Ipanema" mas sobre alguém que vocês conhecem!', hint: 'Olha que coisa mais linda...' },
+    { challenge: 'Cante "Garota de Ipanema" sobre alguém que você conhece!', hint: 'Olha que coisa mais linda...' },
     { challenge: 'Misture duas músicas completamente diferentes em uma só!', hint: 'Funk com MPB vale!' },
     { challenge: 'Invente uma canção triste sobre um pneu furado, ao estilo brega!', hint: 'Drama total!' },
     { challenge: 'Cante a intro de pelo menos 5 músicas diferentes em sequência!', hint: 'Quem reconhece mais?' },
     { challenge: 'Improvise uma balada sobre o lugar para onde estão indo!', hint: 'Poético e bonito!' },
+    { challenge: 'Invente uma ópera de 1 minuto sobre a história da viagem de hoje!', hint: 'Dramático ao extremo!' },
+    { challenge: 'Cante uma música em dois idiomas diferentes alternando frases!', hint: 'Português e inglês ou espanhol!' },
+    { challenge: 'Faça um jingle publicitário para a cidade que estão passando!', hint: 'Venha conhecer...' },
+    { challenge: 'Recrie uma música clássica brasileira com ritmo de heavy metal!', hint: 'Nacionaaaaaaal!' },
+    { challenge: 'Todos cantam juntos mas cada um numa tonalidade diferente!', hint: 'Caos musical controlado!' },
+    { challenge: 'Conte a história de Chapeuzinho Vermelho em forma de rap!', hint: '8 versos mínimo!' },
+    { challenge: 'Improvise uma canção de ninar para alguém no carro — sem rir!', hint: 'Quem consegue ficar sério?' },
   ],
 };

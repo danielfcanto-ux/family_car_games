@@ -40,7 +40,7 @@ const PLAYER_COLORS = ['#FF6B35', '#2563EB', '#059669', '#DB2777', '#7C3AED', '#
 export default function HomeScreen() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
-  const { ageGroup, setAgeGroup, playerCount, setPlayerCount, scores, totalPoints } = useGame();
+  const { ageGroup, setAgeGroup, playerCount, setPlayerCount, playerAges, setPlayerAge, scores, totalPoints } = useGame();
   const [showSettings, setShowSettings] = useState(false);
   const [showStopConfirm, setShowStopConfirm] = useState(false);
 
@@ -209,6 +209,7 @@ export default function HomeScreen() {
             <View style={[styles.modalSheet, { backgroundColor: colors.card, borderColor: colors.border }]}>
               <View style={[styles.sheetHandle, { backgroundColor: colors.border }]} />
               <Text style={[styles.sheetTitle, { color: colors.foreground }]}>Configurações</Text>
+
               <Text style={[styles.sheetLabel, { color: colors.mutedForeground }]}>
                 Número de jogadores
               </Text>
@@ -225,6 +226,40 @@ export default function HomeScreen() {
                   </TouchableOpacity>
                 ))}
               </View>
+
+              <Text style={[styles.sheetLabel, { color: colors.mutedForeground, marginTop: 4 }]}>
+                Faixa etária por jogador
+              </Text>
+              <Text style={[styles.sheetSublabel, { color: colors.mutedForeground }]}>
+                As perguntas e charadas se adaptam à idade de cada jogador
+              </Text>
+              {Array.from({ length: playerCount }, (_, i) => (
+                <View key={i} style={styles.playerAgeRow}>
+                  <View style={[styles.playerChip, { backgroundColor: PLAYER_COLORS[i % PLAYER_COLORS.length] }]}>
+                    <Text style={styles.playerChipText}>J{i + 1}</Text>
+                  </View>
+                  <View style={styles.ageBtns}>
+                    {(['pequeninos', 'criancas', 'aventureiros'] as const).map((g) => {
+                      const active = (playerAges[i] || ageGroup) === g;
+                      return (
+                        <TouchableOpacity
+                          key={g}
+                          style={[
+                            styles.ageMiniBtn,
+                            { backgroundColor: active ? colors.primary : colors.muted },
+                          ]}
+                          onPress={() => setPlayerAge(i, g)}
+                        >
+                          <Text style={[styles.ageMiniText, { color: active ? colors.primaryForeground : colors.foreground }]}>
+                            {g === 'pequeninos' ? '4–6' : g === 'criancas' ? '7–10' : '11–14'}
+                          </Text>
+                        </TouchableOpacity>
+                      );
+                    })}
+                  </View>
+                </View>
+              ))}
+
               <TouchableOpacity
                 style={[styles.closeBtn, { backgroundColor: colors.primary }]}
                 onPress={() => setShowSettings(false)}
@@ -323,4 +358,11 @@ const styles = StyleSheet.create({
   playerBtnText: { fontSize: 18, fontFamily: 'Inter_700Bold' },
   closeBtn: { borderRadius: 50, paddingVertical: 16, alignItems: 'center', marginTop: 8 },
   closeBtnText: { fontSize: 16, fontFamily: 'Inter_700Bold' },
+  sheetSublabel: { fontSize: 12, fontFamily: 'Inter_400Regular', marginTop: -8, lineHeight: 17 },
+  playerAgeRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  playerChip: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
+  playerChipText: { color: '#fff', fontSize: 13, fontFamily: 'Inter_700Bold' },
+  ageBtns: { flex: 1, flexDirection: 'row', gap: 6 },
+  ageMiniBtn: { flex: 1, paddingVertical: 8, borderRadius: 10, alignItems: 'center' },
+  ageMiniText: { fontSize: 12, fontFamily: 'Inter_600SemiBold' },
 });

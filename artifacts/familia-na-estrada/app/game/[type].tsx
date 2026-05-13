@@ -15,12 +15,15 @@ import { GameHeader } from '@/components/GameHeader';
 import { ScoreStrip } from '@/components/ScoreStrip';
 import { SpeakButton } from '@/components/SpeakButton';
 import {
+  AgeGroup,
   GAME_LABELS,
+  Riddle,
   RIDDLES,
   SCAVENGER,
   SING_ALONG,
   STORIES,
   TRIVIA,
+  TriviaQuestion,
   WORD_CHAINS,
   WOULD_YOU_RATHER,
 } from '@/constants/content';
@@ -51,38 +54,49 @@ function shuffle<T>(arr: T[]): T[] {
   return a;
 }
 
+const PLAYER_COLORS_GAME = ['#FF6B35', '#2563EB', '#059669', '#DB2777', '#7C3AED', '#D97706'];
+
 // ─── TRIVIA ────────────────────────────────────────────────────────────────
 function TriviaGame() {
   const colors = useColors();
-  const { ageGroup, isPaused } = useGame();
+  const { ageGroup, isPaused, playerCount, playerAges, addPoint } = useGame();
   const { speak, isSpeaking } = useTTS();
-  const items = useRef(shuffle(TRIVIA[ageGroup])).current;
-  const [idx, setIdx] = useState(0);
-  const [selected, setSelected] = useState<number | null>(null);
-  const [score, setScore] = useState(0);
 
-  const item = items[idx];
-  const total = items.length;
+  // One shuffled pool per age group — shared across all players of that age
+  const pools = useRef<Record<AgeGroup, TriviaQuestion[]>>({
+    pequeninos: shuffle([...TRIVIA.pequeninos]),
+    criancas: shuffle([...TRIVIA.criancas]),
+    aventureiros: shuffle([...TRIVIA.aventureiros]),
+  }).current;
+  const poolIdx = useRef<Record<AgeGroup, number>>({ pequeninos: 0, criancas: 0, aventureiros: 0 }).current;
+
+  const [currentPlayer, setCurrentPlayer] = useState(0);
+  const [selected, setSelected] = useState<number | null>(null);
+
+  const getPlayerAge = (p: number): AgeGroup => playerAges[p] || ageGroup;
+  const currentAge = getPlayerAge(currentPlayer);
+  const item = pools[currentAge][poolIdx[currentAge] % pools[currentAge].length];
   const letters = ['A', 'B', 'C', 'D'];
+  const playerColor = PLAYER_COLORS_GAME[currentPlayer % PLAYER_COLORS_GAME.length];
 
   const handleSpeak = useCallback(() => {
     if (!item) return;
-    speak(triviaScript(idx + 1, item.question, item.options));
-  }, [item, idx, speak]);
+    speak(triviaScript(poolIdx[currentAge] + 1, item.question, item.options));
+  }, [item, currentAge, speak]);
 
   useEffect(() => {
     if (!isPaused && item) {
       const timer = setTimeout(() => handleSpeak(), 500);
       return () => clearTimeout(timer);
     }
-  }, [idx, isPaused]);
+  }, [currentPlayer, isPaused]);
 
   const handleSelect = (i: number) => {
     if (selected !== null) return;
     setSelected(i);
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     if (i === item.answer) {
-      setScore((s) => s + 1);
+      addPoint(currentPlayer);
       speak(triviaCorrect(item.options[item.answer]));
     } else {
       speak(triviaWrong(letters[item.answer], item.options[item.answer]));
@@ -91,8 +105,10 @@ function TriviaGame() {
 
   const handleNext = () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    poolIdx[currentAge] = (poolIdx[currentAge] + 1) % pools[currentAge].length;
+    if (poolIdx[currentAge] === 0) pools[currentAge] = shuffle([...TRIVIA[currentAge]]);
     setSelected(null);
-    setIdx((i) => (i + 1) % total);
+    setCurrentPlayer((p) => (p + 1) % playerCount);
   };
 
   const optionBg = (i: number) => {
@@ -107,16 +123,15 @@ function TriviaGame() {
     return colors.foreground;
   };
 
+  const ageLabel: Record<AgeGroup, string> = { pequeninos: '4–6 anos', criancas: '7–10 anos', aventureiros: '11–14 anos' };
+
   return (
-    <View style={styles.gameContent}>
-      <View style={[styles.progressRow]}>
-        <Text style={[styles.progressText, { color: colors.mutedForeground }]}>
-          {idx + 1} / {total}
-        </Text>
-        <View style={[styles.scoreBadge, { backgroundColor: colors.accent }]}>
-          <Text style={[styles.scoreText, { color: colors.accentForeground }]}>
-            {score} pts
-          </Text>
+    <ScrollView style={{ flex: 1 }} contentContainerStyle={styles.gameContent} showsVerticalScrollIndicator={false}>
+      {/* Current player turn banner */}
+      <View style={[styles.playerTurnBanner, { backgroundColor: playerColor }]}>
+        <Text style={styles.playerTurnText}>Vez do Jogador {currentPlayer + 1}</Text>
+        <View style={styles.playerTurnAge}>
+          <Text style={styles.playerTurnAgeText}>{ageLabel[currentAge]}</Text>
         </View>
       </View>
 
@@ -128,18 +143,13 @@ function TriviaGame() {
         {item.options.map((opt, i) => (
           <TouchableOpacity
             key={i}
-            style={[
-              styles.optionBtn,
-              { backgroundColor: optionBg(i), borderColor: colors.border },
-            ]}
+            style={[styles.optionBtn, { backgroundColor: optionBg(i), borderColor: colors.border }]}
             onPress={() => handleSelect(i)}
             activeOpacity={0.8}
             disabled={selected !== null}
           >
             <View style={[styles.optionLetter, { backgroundColor: colors.muted }]}>
-              <Text style={[styles.optionLetterText, { color: colors.foreground }]}>
-                {letters[i]}
-              </Text>
+              <Text style={[styles.optionLetterText, { color: colors.foreground }]}>{letters[i]}</Text>
             </View>
             <Text style={[styles.optionText, { color: optionFg(i) }]}>{opt}</Text>
           </TouchableOpacity>
@@ -158,21 +168,31 @@ function TriviaGame() {
           </TouchableOpacity>
         )}
       </View>
-    </View>
+    </ScrollView>
   );
 }
 
 // ─── CHARADAS ──────────────────────────────────────────────────────────────
 function RiddlesGame() {
   const colors = useColors();
-  const { ageGroup, isPaused } = useGame();
+  const { ageGroup, isPaused, playerCount, playerAges } = useGame();
   const { speak, isSpeaking } = useTTS();
-  const items = useRef(shuffle(RIDDLES[ageGroup])).current;
-  const [idx, setIdx] = useState(0);
+
+  const pools = useRef<Record<AgeGroup, Riddle[]>>({
+    pequeninos: shuffle([...RIDDLES.pequeninos]),
+    criancas: shuffle([...RIDDLES.criancas]),
+    aventureiros: shuffle([...RIDDLES.aventureiros]),
+  }).current;
+  const poolIdx = useRef<Record<AgeGroup, number>>({ pequeninos: 0, criancas: 0, aventureiros: 0 }).current;
+
+  const [currentPlayer, setCurrentPlayer] = useState(0);
   const [showAnswer, setShowAnswer] = useState(false);
 
-  const item = items[idx];
-  const total = items.length;
+  const getPlayerAge = (p: number): AgeGroup => playerAges[p] || ageGroup;
+  const currentAge = getPlayerAge(currentPlayer);
+  const item = pools[currentAge][poolIdx[currentAge] % pools[currentAge].length];
+  const playerColor = PLAYER_COLORS_GAME[currentPlayer % PLAYER_COLORS_GAME.length];
+  const ageLabel: Record<AgeGroup, string> = { pequeninos: '4–6 anos', criancas: '7–10 anos', aventureiros: '11–14 anos' };
 
   const handleSpeak = useCallback(() => {
     if (!item) return;
@@ -190,19 +210,24 @@ function RiddlesGame() {
       const timer = setTimeout(() => handleSpeak(), 400);
       return () => clearTimeout(timer);
     }
-  }, [idx, isPaused]);
+  }, [currentPlayer, isPaused]);
 
   const handleNext = () => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    poolIdx[currentAge] = (poolIdx[currentAge] + 1) % pools[currentAge].length;
+    if (poolIdx[currentAge] === 0) pools[currentAge] = shuffle([...RIDDLES[currentAge]]);
     setShowAnswer(false);
-    setIdx((i) => (i + 1) % total);
+    setCurrentPlayer((p) => (p + 1) % playerCount);
   };
 
   return (
     <View style={styles.gameContent}>
-      <Text style={[styles.progressText, { color: colors.mutedForeground }]}>
-        Charada {idx + 1} de {total}
-      </Text>
+      <View style={[styles.playerTurnBanner, { backgroundColor: playerColor }]}>
+        <Text style={styles.playerTurnText}>Vez do Jogador {currentPlayer + 1}</Text>
+        <View style={styles.playerTurnAge}>
+          <Text style={styles.playerTurnAgeText}>{ageLabel[currentAge]}</Text>
+        </View>
+      </View>
 
       <View style={[styles.questionCard, { backgroundColor: colors.card, borderColor: colors.border }]}>
         <MaterialIcons name="help-outline" size={32} color={colors.primary} style={{ marginBottom: 8 }} />
@@ -820,6 +845,31 @@ const styles = StyleSheet.create({
   scoreText: {
     fontSize: 14,
     fontFamily: 'Inter_700Bold',
+  },
+  playerTurnBanner: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    borderRadius: 14,
+    paddingVertical: 10,
+    paddingHorizontal: 16,
+    marginBottom: 4,
+  },
+  playerTurnText: {
+    color: '#fff',
+    fontSize: 15,
+    fontFamily: 'Inter_700Bold',
+  },
+  playerTurnAge: {
+    backgroundColor: 'rgba(255,255,255,0.25)',
+    borderRadius: 10,
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+  },
+  playerTurnAgeText: {
+    color: '#fff',
+    fontSize: 12,
+    fontFamily: 'Inter_600SemiBold',
   },
   questionCard: {
     borderRadius: 20,
