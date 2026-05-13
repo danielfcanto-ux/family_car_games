@@ -9,6 +9,10 @@ interface GameContextType {
   setPlayerCount: (count: number) => void;
   isPaused: boolean;
   setIsPaused: (paused: boolean) => void;
+  scores: number[];
+  addPoint: (playerIndex: number) => void;
+  resetScores: () => void;
+  totalPoints: number;
 }
 
 const GameContext = createContext<GameContextType | null>(null);
@@ -20,6 +24,7 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
   const [ageGroup, setAgeGroupState] = useState<AgeGroup>('criancas');
   const [playerCount, setPlayerCountState] = useState(3);
   const [isPaused, setIsPaused] = useState(false);
+  const [scores, setScores] = useState<number[]>([0, 0, 0, 0, 0, 0]);
 
   useEffect(() => {
     AsyncStorage.multiGet([STORAGE_KEY_AGE, STORAGE_KEY_PLAYERS]).then((values) => {
@@ -40,8 +45,35 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     AsyncStorage.setItem(STORAGE_KEY_PLAYERS, String(count));
   }, []);
 
+  const addPoint = useCallback((playerIndex: number) => {
+    setScores((prev) => {
+      const next = [...prev];
+      next[playerIndex] = (next[playerIndex] ?? 0) + 1;
+      return next;
+    });
+  }, []);
+
+  const resetScores = useCallback(() => {
+    setScores([0, 0, 0, 0, 0, 0]);
+  }, []);
+
+  const totalPoints = scores.slice(0, playerCount).reduce((a, b) => a + b, 0);
+
   return (
-    <GameContext.Provider value={{ ageGroup, setAgeGroup, playerCount, setPlayerCount, isPaused, setIsPaused }}>
+    <GameContext.Provider
+      value={{
+        ageGroup,
+        setAgeGroup,
+        playerCount,
+        setPlayerCount,
+        isPaused,
+        setIsPaused,
+        scores,
+        addPoint,
+        resetScores,
+        totalPoints,
+      }}
+    >
       {children}
     </GameContext.Provider>
   );

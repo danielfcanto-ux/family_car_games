@@ -12,6 +12,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { GameHeader } from '@/components/GameHeader';
+import { ScoreStrip } from '@/components/ScoreStrip';
 import { SpeakButton } from '@/components/SpeakButton';
 import {
   GAME_LABELS,
@@ -786,6 +787,7 @@ export default function GameScreen() {
       <GameHeader title={title} />
       <View style={[styles.gameWrapper, { paddingBottom: bottomPad }]}>
         {renderGame()}
+        <ScoreStrip />
       </View>
       {isPaused && <PausedOverlay />}
     </View>

@@ -28,6 +28,10 @@ function RootLayoutNav() {
         name="game/[type]"
         options={{ headerShown: false, presentation: "card" }}
       />
+      <Stack.Screen
+        name="trophy"
+        options={{ headerShown: false, presentation: "fullScreenModal" }}
+      />
     </Stack>
   );
 }
