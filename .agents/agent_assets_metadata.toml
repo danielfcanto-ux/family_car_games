@@ -1,0 +1,8 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "m07JI0gJg0SzbpEWQE-Lk"
+uri = "file://artifacts/familia-na-estrada/assets/images/icon.png"
+type = "image"
+title = "generated_image"

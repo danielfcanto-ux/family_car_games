@@ -1,0 +1,27 @@
+kind = "mobile"
+previewPath = "/"
+title = "Família na Estrada"
+version = "1.0.0"
+id = "artifacts/familia-na-estrada"
+router = "expo-domain"
+
+[[integratedSkills]]
+name = "expo"
+version = "1.0.0"
+
+[[services]]
+ensurePreviewReachable = "/status"
+name = "expo"
+paths = [ "/" ]
+localPort = 25067
+
+[services.development]
+run = "pnpm --filter @workspace/familia-na-estrada run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/familia-na-estrada", "run", "build" ]
+run = [ "pnpm", "--filter", "@workspace/familia-na-estrada", "run", "serve" ]
+
+[services.env]
+PORT = "25067"
+BASE_PATH = "/"
