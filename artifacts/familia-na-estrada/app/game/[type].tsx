@@ -3,7 +3,9 @@ import * as Haptics from 'expo-haptics';
 import { useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
+  Modal,
   Platform,
+  Pressable,
   ScrollView,
   StyleSheet,
   Text,
@@ -11,6 +13,7 @@ import {
   View,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useSoundEffects } from '@/hooks/useSoundEffects';
 import { GameHeader } from '@/components/GameHeader';
 import { ScoreStrip } from '@/components/ScoreStrip';
 import { SpeakButton } from '@/components/SpeakButton';
@@ -61,6 +64,7 @@ function TriviaGame() {
   const colors = useColors();
   const { ageGroup, isPaused, playerCount, playerAges, addPoint } = useGame();
   const { speak, isSpeaking } = useTTS();
+  const { playCorrect, playWrong, playClick, playTurn } = useSoundEffects();
 
   // One shuffled pool per age group — shared across all players of that age
   const pools = useRef<Record<AgeGroup, TriviaQuestion[]>>({
@@ -94,17 +98,20 @@ function TriviaGame() {
   const handleSelect = (i: number) => {
     if (selected !== null) return;
     setSelected(i);
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
+    playClick();
     if (i === item.answer) {
       addPoint(currentPlayer);
+      playCorrect();
       speak(triviaCorrect(item.options[item.answer]));
     } else {
+      playWrong();
       speak(triviaWrong(letters[item.answer], item.options[item.answer]));
     }
   };
 
   const handleNext = () => {
-    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    playClick();
+    playTurn();
     poolIdx[currentAge] = (poolIdx[currentAge] + 1) % pools[currentAge].length;
     if (poolIdx[currentAge] === 0) pools[currentAge] = shuffle([...TRIVIA[currentAge]]);
     setSelected(null);

@@ -33,59 +33,78 @@ export function withPause(text: string): string {
     .replace(/\s*\.\s*([A-Z])/g, '. $1');
 }
 
-// ── Per-game narration templates ─────────────────────────────────────────
+// ─── Per-game narration templates ─────────────────────────────────────────
 const TRIVIA_INTROS = [
-  'Atenção! Lá vem a pergunta!',
-  'Quem sabe essa? Olha!',
-  'Hora de mostrar o que você sabe!',
-  'Todo mundo pronto? Lá vai!',
+  'Olá, pessoal! Vamos brincar de perguntas?',
+  'Quem aí sabe a resposta dessa?',
+  'Hora de testar o conhecimento! Lá vem!',
+  'Todo mundo pronto? Essa é divertida!',
+  'Vamos lá! Quem acerta essa?',
+  'Prestem atenção, a pergunta é...',
+  'Essa é boa! Quem sabe?',
 ];
 
 const RIDDLE_INTROS = [
-  'Hmm... aqui vai uma boa charada!',
-  'Será que você consegue adivinhar essa?',
-  'Atenção, atenção! Pensem bem!',
-  'Essa é difícil... ouçam com atenção!',
+  'Hum... aqui vai uma charadinha divertida!',
+  'Será que vocês conseguem adivinhar?',
+  'Pensem bem, tá? Aqui vai!',
+  'Essa é interessante! Ouçam com atenção!',
+  'Vamos ver quem é esperto!',
+  'Atenção, atenção! Charada chegando!',
+  'Quem aí desvenda esse mistério?',
 ];
 
 const RIDDLE_PAUSES = [
-  'Hmm... vamos ver quem descobre!',
-  'Pensem, pensem...',
-  'Quem sabe a resposta?',
-  'Deixa o silêncio trabalhar...',
+  'Hum... deem uma pensadinha...',
+  'Pensem, pensem... quem sabe?',
+  'Alguém tem uma ideia?',
+  'Vamos dar um tempinho para pensar...',
+  'Dica: use a imaginação!',
+  'Conseguiram descobrir?',
 ];
 
 const STORY_INTROS = [
-  'Hora da história! Cada um vai inventar um pedacinho. Lá vai!',
-  'Criem a melhor história da viagem! Começa assim!',
-  'Prontos para criar juntos? A história começa com!',
+  'Olá, criativos! Vamos inventar uma história juntos?',
+  'A história começa assim... escutem!',
+  'Prontos para criar? A aventura começa!',
+  'Vamos usar a imaginação! Lá vai!',
+  'Quem quer começar a nossa história?',
 ];
 
 const WORDCHAIN_REACTIONS = [
-  'Muito bem! Agora atenção!',
-  'Boa! E agora?',
-  'Excelente! Próxima palavra!',
-  'Vamos lá!',
+  'Muito bom! Agora é a sua vez!',
+  'Isso aí! E agora, qual palavra?',
+  'Excelente! Continuem assim!',
+  'Vamos lá, não parem agora!',
+  'Legal! Próxima palavra, por favor!',
+  'Fantástico! Continuem!',
 ];
 
 const SCAVENGER_INTROS = [
-  'Olhos abertos pela janela!',
-  'Vejam se conseguem achar!',
-  'Missão de exploração! Procurem!',
+  'Olhos bem abertos pela janela!',
+  'Vamos procurar juntos? Vejam se acham!',
+  'Missão de descoberta! Procurem!',
+  'Caçadores, atenção ao redor!',
+  'Vamos explorar o que tem lá fora!',
+  'Quem consegue encontrar primeiro?',
 ];
 
 const SINGALONG_INTROS = [
-  'Atenção, músicos! O desafio é!',
-  'Hora do show! Preparem as vozes!',
+  'Olá, cantores! O desafio de hoje é...',
+  'Hora de cantar! Preparem as vozes!',
   'Que tal esse desafio musical?',
-  'Prepara, prepara... já!',
+  'Preparados? Um, dois, três... já!',
+  'Vamos cantar juntos e alto!',
+  'Quem aí tem a voz mais bonita?',
 ];
 
 const WOULDRATHER_INTROS = [
-  'Que dilema! Você prefere...',
-  'Escolham com sabedoria! Prefiro ou prefiro?',
-  'Essa é difícil! Vocês preferem...',
-  'Hora de decidir!',
+  'Hmm, escolha difícil! Você prefere...',
+  'Vamos decidir juntos? Prefiro ou prefiro?',
+  'Essa é complicada! O que vocês escolhem?',
+  'Hora de escolher! Qual seria?',
+  'Dilema! O que seria melhor?',
+  'Então, o que vocês preferem?',
 ];
 
 function pick<T>(arr: T[]): T {

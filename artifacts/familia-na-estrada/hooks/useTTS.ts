@@ -5,40 +5,8 @@ import { Platform } from 'react-native';
 let cachedVoice: string | undefined = undefined;
 
 async function resolveBestVoice(): Promise<string | undefined> {
-  if (cachedVoice !== undefined) return cachedVoice;
-  try {
-    const voices = await Speech.getAvailableVoicesAsync();
-    const ptVoices = voices.filter(
-      (v) => v.language?.startsWith('pt-BR') || v.language?.startsWith('pt_BR')
-    );
-
-    // iOS: prefer Luciana (high-quality neural voice)
-    if (Platform.OS === 'ios') {
-      const luciana = ptVoices.find((v) => v.identifier?.toLowerCase().includes('luciana'));
-      if (luciana) {
-        cachedVoice = luciana.identifier;
-        return cachedVoice;
-      }
-    }
-
-    // Android: prefer Google TTS voices (higher quality than Samsung/default)
-    if (Platform.OS === 'android') {
-      const google = ptVoices.find((v) => v.identifier?.toLowerCase().includes('google'));
-      if (google) {
-        cachedVoice = google.identifier;
-        return cachedVoice;
-      }
-    }
-
-    // Fallback: first pt-BR voice found
-    if (ptVoices.length > 0) {
-      cachedVoice = ptVoices[0].identifier;
-      return cachedVoice;
-    }
-  } catch {
-    // ignore — will use language fallback
-  }
-  cachedVoice = '';
+  // Use system default voice for most natural sound
+  // Let the OS choose the best voice for the language
   return undefined;
 }
 
@@ -62,8 +30,8 @@ function speakChunks(
       if (rest.length === 0) {
         onDone();
       } else {
-        // Short natural gap between sentences
-        setTimeout(() => speakChunks(rest, opts, onDone, onStopped, abortRef), 180);
+        // Slightly longer natural gap for more conversational feel
+        setTimeout(() => speakChunks(rest, opts, onDone, onStopped, abortRef), 250);
       }
     },
     onStopped: () => {
@@ -104,8 +72,6 @@ export function useTTS() {
 
       const opts: Speech.SpeechOptions = {
         language: 'pt-BR',
-        pitch: 1.1,
-        rate: 0.82,
         ...(voiceRef.current ? { voice: voiceRef.current } : {}),
       };
 
